@@ -23,12 +23,15 @@ export function Sidebar() {
     },
   ];
 
-  const adminItems = [
+  const additionalItems = [
     {
       title: 'Agregar Rifa',
       icon: <CreditCard className="h-5 w-5" />,
       href: '/dashboard/agregar_rifa',
     },
+  ];
+
+  const adminItems = [
     {
       title: 'Pagos',
       icon: <CreditCard className="h-5 w-5" />,
@@ -41,7 +44,7 @@ export function Sidebar() {
     },
   ];
 
-  const sidebarItems = [...baseItems, ...(role === 'admin' ? adminItems : [])];
+  const sidebarItems = [...baseItems, ...additionalItems, ...(role === 'admin' ? adminItems : [])];
 
   // Retornamos un Fragmento para que el padre decida el layout
   return (
